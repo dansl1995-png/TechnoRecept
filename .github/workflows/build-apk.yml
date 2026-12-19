@@ -1,4 +1,4 @@
-name: Build TechnoRecept APK
+name: Build TechnoRecept 2.0 APK
 on:
   workflow_dispatch:
   push:
@@ -15,25 +15,16 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v3
-
-        with:
-          packages: platform-tools
       - name: Install Android SDK
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-      - name: Unpack project
-        run: |
-          unzip -oq TechnoRecept-Android-Cloud-Source-with-batch-balance.zip
-          cd TechnoRecept
-          echo "PROJECT_DIR=$PWD" >> "$GITHUB_ENV"
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Build APK
-        working-directory: ${{ env.PROJECT_DIR }}
+      - name: Build TechnoRecept 2.0
         run: gradle --no-daemon :app:assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: TechnoRecept-debug-apk
-          path: TechnoRecept/app/build/outputs/apk/debug/*.apk
+          name: TechnoRecept-2.0-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 14
