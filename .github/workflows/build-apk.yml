@@ -22,7 +22,7 @@ jobs:
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
       - name: Unpack project
         run: |
-          unzip -q TechnoRecept-Android-Cloud-Source.zip
+          unzip -oq TechnoRecept-Android-Cloud-Source.zip
           cd TechnoRecept
           echo "PROJECT_DIR=$PWD" >> "$GITHUB_ENV"
       - uses: gradle/actions/setup-gradle@v4
